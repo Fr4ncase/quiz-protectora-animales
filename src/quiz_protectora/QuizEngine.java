@@ -1,5 +1,6 @@
 package quiz_protectora;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -84,5 +85,58 @@ public class QuizEngine {
 
             System.out.println("Respuesta invalida, responda solo con las siguientes opciones validas 'a', 'b' o 'c'");
         }
+    }
+
+    public void playGame() {
+        String username;
+        String category;
+        int numQuestions;
+        char userAnswer;
+
+        username = askUsername();
+        category = askCategory();
+        numQuestions = askNumQuestions();
+
+        ArrayList<Question> selectedQuestions = questionBank.getRandomQuestions(category, numQuestions);
+
+        int correctAnswers = 0;
+        int incorrectAnswers = 0;
+        int consecutiveErrors = 0;
+        int streak = 0;
+        int bonus = 0;
+
+        int questionIndex = 0;
+
+        while (questionIndex < selectedQuestions.size() && consecutiveErrors < REQUIRED_ERRORS) {
+            System.out.println("Pregunta " + (questionIndex + 1) + " de " + selectedQuestions.size());
+            System.out.println(selectedQuestions.get(questionIndex).showFormattedQuestion());
+            userAnswer = askValidAnswer();
+
+            if (selectedQuestions.get(questionIndex).isCorrectAnswer(userAnswer)) {
+                System.out.println("Respuesta correcta");
+                correctAnswers++;
+                consecutiveErrors = 0;
+                streak++;
+
+                if (streak >= REQUIRED_STREAK) {
+                    bonus += BONUS_POINTS;
+                    System.out.println("Tienes una racha activa de " + streak + " con un bonus de " + bonus);
+                }
+            } else {
+                System.out.println("Respuesta incorrecta");
+                incorrectAnswers++;
+                consecutiveErrors++;
+                streak = 0;
+            }
+
+            questionIndex ++;
+        }
+
+//        if (errors == REQUIRED_ERRORS) {
+//            System.out.println("GAME OVER");
+//        }
+
+        gameRecords.add(new GameRecord(username, LocalDateTime.now(), correctAnswers, incorrectAnswers, bonus));
+        System.out.println(gameRecords.getFirst().getFormattedRecord());
     }
 }

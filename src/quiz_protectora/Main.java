@@ -1,8 +1,5 @@
 package quiz_protectora;
 
-import java.util.ArrayList;
-import java.util.Scanner;
-
 public class Main {
     public static void main(String[] args) {
 
@@ -41,10 +38,11 @@ public class Main {
 //
 //        System.out.println(username.length() > 0);
         QuizEngine qe = new QuizEngine();
-
-        qe.askUsername();
-        qe.askCategory();
-        qe.askNumQuestions();
-        qe.askValidAnswer();
+//
+//        qe.askUsername();
+//        qe.askCategory();
+//        qe.askNumQuestions();
+//        qe.askValidAnswer();
+        qe.playGame();
     }
 }

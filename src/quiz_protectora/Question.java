@@ -33,11 +33,11 @@ public class Question {
         return false;
     }
 
-    public String getFormattedQuestion() {
+    public String showFormattedQuestion() {
         String question = text;
 
         for(int i = 0; i < answers.length; i++) {
-            question += "\n" + answers[i].getFormattedAnswer();
+            question += "\n" + answers[i].showFormattedAnswer();
         }
 
         return question;

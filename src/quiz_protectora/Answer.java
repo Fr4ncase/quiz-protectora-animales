@@ -23,7 +23,7 @@ public class Answer {
         return correct;
     }
 
-    public String getFormattedAnswer() {
+    public String showFormattedAnswer() {
         return (Character.toUpperCase(letter) + ") " + text);
     }
 }
