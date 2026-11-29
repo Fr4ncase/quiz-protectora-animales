@@ -1,6 +1,7 @@
 package quiz_protectora;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -21,18 +22,29 @@ public class Main {
 //        GameRecord gameRecord1 = new GameRecord("Franco", LocalDateTime.now(), 18, 2, 100);
 //
 //        System.out.println(gameRecord1.getFormattedRecord());
-        QuestionBank qb = new QuestionBank();
-        String[] categories = qb.getCategories();
+//        QuestionBank qb = new QuestionBank();
+//        String[] categories = qb.getCategories();
+//
+//        System.out.println(qb.getQuestionsByCategory(categories[0]).size());
+//        System.out.println(qb.getQuestionsByCategory(categories[1]).size());
+//
+//        ArrayList<Question> five = qb.getRandomQuestions(categories[0], 5);
+//        for (int i = 0; i < five.size(); i++) {
+//            System.out.println(five.get(i).getFormattedQuestion());
+//            System.out.println();
+//        }
 
-        System.out.println(qb.getQuestionsByCategory(categories[0]).size());
-        System.out.println(qb.getQuestionsByCategory(categories[1]).size());
+//        String username;
+//        Scanner sc = new Scanner(System.in);
+//                System.out.println("introduzca su nombre de usuario");
+//        username =  sc.nextLine();
+//
+//        System.out.println(username.length() > 0);
+        QuizEngine qe = new QuizEngine();
 
-        ArrayList<Question> five = qb.getRandomQuestions(categories[0], 5);
-        for (int i = 0; i < five.size(); i++) {
-            System.out.println(five.get(i).getFormattedQuestion());
-            System.out.println();
-        }
-
-
+        qe.askUsername();
+        qe.askCategory();
+        qe.askNumQuestions();
+        qe.askValidAnswer();
     }
 }
