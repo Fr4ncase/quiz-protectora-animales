@@ -13,7 +13,10 @@ public class QuizEngine {
     private static final int BONUS_POINTS = 100;
     private static final int REQUIRED_STREAK = 3;
     private static final int REQUIRED_ERRORS = 3;
-    // mensajes
+    private static final String MESSAGE_LOW = "Debes esforzarte un poco mas!!";
+    private static final String MESSAGE_MEDIUM = "Has respondido correctamente pocas preguntas, pero puedes mejorar!!";
+    private static final String MESSAGE_HIGH = "Has respondido gran parte de las preguntas correctamente, vas por buen camino!!";
+    private static final String MESSAGE_PERFECT = "Has respondido todas las preguntas correctamente, sigue asi!!";
 
     public QuizEngine() {
         this.questionBank = new QuestionBank();
@@ -87,6 +90,22 @@ public class QuizEngine {
         }
     }
 
+    public double calculatePercentage(int correctAnswers, int totalQuestions) {
+        return ((double) correctAnswers / totalQuestions) * 100;
+    }
+
+    public String buildFinalMessage(double percentage) {
+        if (percentage >= 100) {
+            return MESSAGE_PERFECT;
+        } else if (percentage >= 67) {
+            return MESSAGE_HIGH;
+        } else if (percentage >= 34) {
+            return MESSAGE_MEDIUM;
+        } else {
+            return MESSAGE_LOW;
+        }
+    }
+
     public void playGame() {
         String username;
         String category;
@@ -132,11 +151,44 @@ public class QuizEngine {
             questionIndex ++;
         }
 
-//        if (errors == REQUIRED_ERRORS) {
-//            System.out.println("GAME OVER");
-//        }
+        double percentage = calculatePercentage(correctAnswers, selectedQuestions.size());
+
+        if (consecutiveErrors == REQUIRED_ERRORS) {
+            System.out.println("GAME OVER\nTres errores seguidos");
+        } else {
+            System.out.println("JUEGO TERMINADO");
+        }
+
+        System.out.println(buildFinalMessage(percentage));
+        System.out.println("Porcentaje de aciertos: " + String.format("%.2f", percentage) + "%");
+        System.out.println("Correctas: " + correctAnswers + " | Incorrectas: " + incorrectAnswers + " | Bonus: " + bonus);
 
         gameRecords.add(new GameRecord(username, LocalDateTime.now(), correctAnswers, incorrectAnswers, bonus));
-        System.out.println(gameRecords.getFirst().getFormattedRecord());
+    }
+
+    public boolean askPlayAgain() {
+        while (true) {
+            String againOption;
+            System.out.println("1. Jugar de nuevo\n2. Salir");
+            againOption = sc.nextLine();
+
+            if(againOption.equals("1")) {
+                return true;
+            } else if (againOption.equals("2")) {
+                return false;
+            }
+
+            System.out.println("La opcion ingresada es incorrecta, porfavor escriba 1 o 2");
+        }
+    }
+
+    public void showStatistics() {
+        if (!gameRecords.isEmpty()) {
+            for(int i = 0; i < gameRecords.size(); i++) {
+                System.out.println(gameRecords.get(i).getFormattedRecord());
+            }
+        } else {
+            System.out.println("No hay partidas guardadas!");
+        }
     }
 }
