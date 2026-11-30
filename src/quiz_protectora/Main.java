@@ -8,6 +8,7 @@ public class Main {
             quizEngine.playGame();
         } while (quizEngine.askPlayAgain());
 
+        System.out.println("----------------------------------------------------------------------------------------");
         quizEngine.showStatistics();
     }
 }

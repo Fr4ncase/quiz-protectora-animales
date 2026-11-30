@@ -113,8 +113,11 @@ public class QuizEngine {
         char userAnswer;
 
         username = askUsername();
+        System.out.println("----------------------------------------------------------------------------------------");
         category = askCategory();
+        System.out.println("----------------------------------------------------------------------------------------");
         numQuestions = askNumQuestions();
+        System.out.println("----------------------------------------------------------------------------------------");
 
         ArrayList<Question> selectedQuestions = questionBank.getRandomQuestions(category, numQuestions);
 
@@ -147,6 +150,8 @@ public class QuizEngine {
                 consecutiveErrors++;
                 streak = 0;
             }
+
+            System.out.println("----------------------------------------------------------------------------------------");
 
             questionIndex ++;
         }
