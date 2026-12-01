@@ -139,7 +139,3 @@ questions[0] = createQuestion("¿Texto de la pregunta?", NAME_CATEGORY_1,
 ```
 
 El último parámetro es la letra de la opción correcta. Si añades preguntas, recuerda actualizar `TOTAL_QUESTIONS` y tener en cuenta que cada categoría debe tener al menos tantas preguntas como el máximo permitido por partida (20).
-
-## Autor
-
-[Tu nombre] · Proyecto realizado para [asignatura / centro]
